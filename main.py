@@ -13,3 +13,26 @@ print(CompteBancaire.nombre_comptes)
 
 c1.afficher_historique()
 c2.afficher_historique()
+
+
+from compte_bancaire import CompteBancaire
+from client import Client
+
+c1 = CompteBancaire(1001, "David Dupont", 1000)
+c2 = CompteBancaire(1002, "David Dupont", 500)
+c3 = CompteBancaire(1003, "David Dupont", 0)
+
+client1 = Client(101, "Dupont", "David")
+
+client1.ajouter_compte(c1)
+client1.ajouter_compte(c2)
+client1.ajouter_compte(c3)
+
+client1.afficher_comptes()
+
+print(client1.rechercher_compte(1002))
+
+client1.supprimer_compte(1001)
+client1.supprimer_compte(1003)
+
+client1.afficher_comptes()
