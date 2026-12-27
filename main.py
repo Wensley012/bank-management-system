@@ -36,3 +36,23 @@ client1.supprimer_compte(1001)
 client1.supprimer_compte(1003)
 
 client1.afficher_comptes()
+
+from compte_epargne import CompteEpargne
+
+e1 = CompteEpargne(2001, "David Dupont", 1000)
+
+print(e1.consulter_solde())
+
+e1.appliquer_interet()
+print(e1.consulter_solde())
+
+e1.deposer(500)
+print(e1.consulter_solde())
+
+e1.retirer(200)
+print(e1.consulter_solde())
+
+e1.appliquer_interet()
+print(e1.consulter_solde())
+
+e1.afficher_historique()
