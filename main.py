@@ -56,3 +56,28 @@ e1.appliquer_interet()
 print(e1.consulter_solde())
 
 e1.afficher_historique()
+
+from compte_courant import CompteCourant
+
+print("========== TEST COMPTE COURANT ==========")
+
+cc1 = CompteCourant(3001, "David Dupont", 1000)
+
+print(cc1.consulter_solde())
+
+cc1.retirer(800)
+print(cc1.consulter_solde())
+
+cc1.retirer(500)
+print(cc1.consulter_solde())
+
+cc1.retirer(200)
+print(cc1.consulter_solde())
+
+cc1.retirer(100)
+print(cc1.consulter_solde())
+
+cc1.deposer(700)
+print(cc1.consulter_solde())
+
+cc1.afficher_historique()
