@@ -81,3 +81,50 @@ cc1.deposer(700)
 print(cc1.consulter_solde())
 
 cc1.afficher_historique()
+
+from banque import Banque
+from client import Client
+from compte_bancaire import CompteBancaire
+from compte_epargne import CompteEpargne
+from compte_courant import CompteCourant
+
+print("========== TEST INTEGRATION ==========")
+
+banque = Banque("Banque Nationale")
+
+client1 = Client(101, "Dupont", "David")
+client2 = Client(102, "Martin", "Sarah")
+client3 = Client(103, "Bernard", "Thomas")
+
+c1 = CompteBancaire(1001, "David Dupont", 1000)
+c2 = CompteEpargne(1002, "David Dupont", 2000)
+c3 = CompteCourant(1003, "Sarah Martin", 5000)
+
+client1.ajouter_compte(c1)
+client1.ajouter_compte(c2)
+client2.ajouter_compte(c3)
+
+banque.ajouter_client(client1)
+banque.ajouter_client(client2)
+banque.ajouter_client(client3)
+
+banque.afficher_clients()
+
+print("========== RECHERCHE ==========")
+
+print(banque.rechercher_client(102).nom)
+print(banque.rechercher_compte(1002))
+
+print("========== TRANSACTIONS ==========")
+
+c2.appliquer_interet()
+c3.retirer(1000)
+c1.transferer(300, c3)
+
+banque.afficher_clients()
+
+print("========== SUPPRESSION ==========")
+
+banque.supprimer_client(103)
+
+banque.afficher_clients()
