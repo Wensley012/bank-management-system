@@ -62,6 +62,15 @@ class Client :
 
          print("Nombres de comptes : ", len(self.compte))
          print("Solde total : ", resultat)
+
+    def __eq__(self, other ):
+         if not isinstance(other, Client):
+              return NotImplemented
+         return self.identifiant == other.identifiant 
+         
+   
+             
+              
          
               
              

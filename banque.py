@@ -8,15 +8,21 @@ class Banque:
         self.clients = clients if clients is not None else []
 
     def ajouter_client(self, client):
+        
         if not isinstance(client, Client) :
             raise TypeError("Ce client ne fait partie de la classe Client")
+
+        
         
         for c in self.clients:
                 if c.identifiant == client.identifiant:
                     raise ValueError("Ne peux pas ajouter un meme client deux fois ")
+                    
                 
         self.clients.append(client)
         print("Votre client a ete ajoute avec succes")
+        
+        return True 
 
     def rechercher_client(self, numero) :
          for c in self.clients :
