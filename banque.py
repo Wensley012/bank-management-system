@@ -74,7 +74,7 @@ class Banque:
                       maximum = argent 
                       richest_client = client
             return richest_client
-
+    
     def afficher_clients(self):
          if len(self.clients) == 0 :
             print("Aucun client dans la banque")
@@ -96,7 +96,17 @@ class Banque:
 
          return None
 
+    def rechercher_proprietaire_compte(self, numero: int) -> Client | None:
+         for client in self.clients :
+              for compte in client.compte :
+                   if compte.numero == numero :
+                        return client 
+                   
+         return None 
               
+         
+
+       
 
                 
          

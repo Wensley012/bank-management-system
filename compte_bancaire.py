@@ -20,9 +20,10 @@ class CompteBancaire:
             self.historique.append(["depot de ", montant, "effectue le ", date.strftime("%d/%m/%Y %H:%M:%S")])
 
         else :
-            print("le montant ne peut pas etre negatif")
             date = datetime.now()
             self.historique.append(["depot de ", montant, "refuse le ", date.strftime("%d/%m/%Y %H:%M:%S")])
+            raise ValueError("le montant ne peut pas etre negatif")
+
 
     def retirer(self, montant : float):
           if montant > 0 and montant <= self.solde :
@@ -31,8 +32,8 @@ class CompteBancaire:
               self.historique.append(["retrait de ", montant, "effectue le ", date.strftime("%d/%m/%Y %H:%M:%S")])
           else :
                 date = datetime.now()
-                print("le montant ne peut pas etre negatif ou superieur au solde")
                 self.historique.append(["retrait de ", montant, "refuse le ", date.strftime("%d/%m/%Y %H:%M:%S")])
+                raise ValueError("le montant ne peut pas etre negatif ou superieur au solde")
 
     def consulter_solde(self):
          return self.solde
@@ -52,17 +53,18 @@ class CompteBancaire:
 
          elif montant <= 0 : 
               if montant < 0 :
-                   print("le montant ne peut pas etre negatif")
+                   
                    date = datetime.now()
                    self.historique.append(["transfert de ", montant, "refuse le ", date.strftime("%d/%m/%Y %H:%M:%S")])
+                   raise ValueError("le montant ne peut pas etre negatif")
               else :
-                   print("le montant ne peut pas etre nul")
                    date = datetime.now()
                    self.historique.append(["transfert de ", montant, "refuse le ", date.strftime("%d/%m/%Y %H:%M:%S")])
+                   raise ValueError("le montant ne peut pas etre nul")
          else :
-                print("le montant ne peut pas etre superieur au solde")
                 date = datetime.now()
                 self.historique.append(["transfert de ", montant, "refuse le ", date.strftime("%d/%m/%Y %H:%M:%S")])
+                raise ValueError("le montant ne peut pas etre superieur au solde")
 
     def afficher_historique(self):
          print("Historique des operations du compte ", self.numero, " : ") 

@@ -12,13 +12,15 @@ class CompteCourant(CompteBancaire):
         if montant <= 0 : 
             self.historique.append(["retrait de ", montant, "refuse le ", datetime.now().strftime("%d/%m/%Y %H:%M:%S")])
             raise ValueError("Le montant ne peut pas etre negatif / zero ")
+        
         if (self.solde - montant) >= -self.limite_decouvert :
             self.solde -= montant
             date = datetime.now()
             self.historique.append(["retrait de ", montant, "effectue le ", date.strftime("%d/%m/%Y %H:%M:%S")])
 
         else :
-            print("Le retrait ne peut pas etre effectue car il depasse la limite de decouvert")
             date = datetime.now()
             self.historique.append(["retrait de ", montant, "refuse le ", date.strftime("%d/%m/%Y %H:%M:%S")])
+            raise ValueError("Le retrait ne peut pas etre effectue car il depasse la limite de decouvert")
+            
 
