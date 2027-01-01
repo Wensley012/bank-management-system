@@ -61,7 +61,7 @@ class Client :
          print()
 
          print("Nombres de comptes : ", len(self.compte))
-         print("Solde total : ", resultat)
+         print(F"Solde total : {resultat:.2f} $")
 
     def __eq__(self, other ):
          if not isinstance(other, Client):

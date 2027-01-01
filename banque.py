@@ -1,6 +1,9 @@
 from client import Client
 from datetime import datetime
 from compte_bancaire import CompteBancaire
+from compte_epargne import CompteEpargne
+from compte_courant import CompteCourant 
+import math 
 
 class Banque:
     def __init__(self , nom : str , clients : list = None ):
@@ -24,9 +27,9 @@ class Banque:
         
         return True 
 
-    def rechercher_client(self, numero) :
+    def rechercher_client(self, identifiant) :
          for c in self.clients :
-              if c.identifiant == numero :
+              if c.identifiant == identifiant :
                      return c
 
          print("Ce numero de compte n'existe pas ")
@@ -103,7 +106,88 @@ class Banque:
                         return client 
                    
          return None 
-              
+
+    def nombre_comptes_total(self) -> int :
+     somme = 0
+     for client in self.clients :
+                somme += len(client.compte)
+     return somme 
+
+    def nombre_comptes_courants(self) -> int :
+     compteur = 0
+     for client in self.clients :
+          for compte in client.compte : 
+            if isinstance(compte, CompteCourant) :
+               compteur += 1 
+     return compteur 
+
+     
+    def nombre_comptes_epargne(self) -> int :
+     compteur = 0
+     for client in self.clients :
+          for compte in client.compte :
+            if isinstance(compte, CompteEpargne ) :
+               compteur += 1 
+     return compteur 
+
+    def solde_moyen_par_compte(self) -> float :
+          
+     capital_total = self.capital_total()
+     nombre_compte = self.nombre_comptes_total()
+     if nombre_compte == 0 :
+        return 0.00
+     else :
+        solde_moyen_compte = capital_total / nombre_compte
+        return solde_moyen_compte
+
+    def solde_moyen_par_client(self) -> float:
+     capital_total = self.capital_total()
+     nombre_client = len(self.clients)
+     if nombre_client == 0 :
+        return 0.00
+     else :
+        solde_moyen_client = capital_total / nombre_client
+        return solde_moyen_client
+
+    def comptes_a_decouvert(self) -> list[CompteBancaire]:
+        compte_decouvert = [] 
+        for client in self.clients :
+            for compte in client.compte :
+                if compte.solde < 0 : 
+                    compte_decouvert.append(compte)
+        return compte_decouvert
+        
+    def pourcentage_comptes_courants(self) -> float:
+        compte_courant = self.nombre_comptes_courants()
+        nbre_compte_total = self.nombre_comptes_total()
+        if nbre_compte_total == 0 :
+            return 0.0
+        percent_comptes_courants = (compte_courant / nbre_compte_total) * 100 
+        return percent_comptes_courants
+
+    def pourcentage_comptes_epargne(self) -> float:
+        compte_epargne = self.nombre_comptes_epargne()
+        nbre_compte_total = self.nombre_comptes_total()
+        if nbre_compte_total == 0 :
+            return 0.0
+        percent_comptes_epargne = (compte_epargne / nbre_compte_total) * 100 
+        return percent_comptes_epargne
+    
+    
+
+
+
+    
+    
+
+
+
+
+
+
+     
+     
+               
          
 
        
